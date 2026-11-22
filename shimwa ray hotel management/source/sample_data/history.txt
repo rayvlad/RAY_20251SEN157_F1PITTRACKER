@@ -1,0 +1,25 @@
+2026-11-21 11:49:32|ADD_ROOM|-|101|Single room on floor 1 at 50.00 per night
+2026-11-21 11:49:32|ADD_ROOM|-|102|Single room on floor 1 at 50.00 per night
+2026-11-21 11:49:32|ADD_ROOM|-|103|Double room on floor 1 at 80.00 per night
+2026-11-21 11:49:32|ADD_ROOM|-|104|Double room on floor 1 at 80.00 per night
+2026-11-21 11:49:32|ADD_ROOM|-|201|Double room on floor 2 at 85.00 per night
+2026-11-21 11:49:32|ADD_ROOM|-|202|Suite room on floor 2 at 180.00 per night
+2026-11-21 11:49:32|ADD_ROOM|-|203|Suite room on floor 2 at 200.00 per night
+2026-11-21 11:49:32|ADD_ROOM|-|301|Suite room on floor 3 at 320.00 per night
+2026-11-21 11:49:32|REGISTER_GUEST|G001|0|Guest Alice Uwase registered
+2026-11-21 11:49:32|REGISTER_GUEST|G002|0|Guest Bob Smith registered
+2026-11-21 11:49:32|REGISTER_GUEST|G003|0|Guest Chloe Mutesi registered
+2026-11-21 11:49:32|REGISTER_GUEST|G004|0|Guest David Kamali registered
+2026-11-21 11:49:32|RESERVE|G001|101|Reservation 1001, check-in 2026-11-18, 3 night(s), expected 150.00
+2026-11-21 11:49:32|CHECK_IN|G001|101|Reservation 1001 checked in
+2026-11-21 11:49:32|CHECK_OUT|G001|101|Reservation 1001 checked out, final bill 212.40
+2026-11-21 11:49:32|RESERVE|G002|102|Reservation 1002, check-in 2026-11-20, 2 night(s), expected 100.00
+2026-11-21 11:49:32|CHECK_IN|G002|102|Reservation 1002 checked in
+2026-11-21 11:49:32|RESERVE|G003|201|Reservation 1003, check-in 2026-11-25, 4 night(s), expected 340.00
+2026-11-21 11:49:32|RESERVE|G004|202|Reservation 1004, check-in 2026-11-26, 2 night(s), expected 360.00
+2026-11-21 11:49:32|CANCEL|G004|202|Reservation 1004 cancelled
+2026-11-21 11:49:32|RESERVE|G001|301|Reservation 1005, check-in 2026-12-01, 5 night(s), expected 1600.00
+2026-11-21 11:49:32|DISCOUNT|G001|301|15% discount on reservation 1005: 1888.00 -> 1604.80
+2026-11-21 11:49:32|RESERVE|G001|104|Reservation 1006, check-in 2026-11-21, 2 night(s), expected 160.00
+2026-11-21 11:49:32|CHECK_IN|G001|104|Reservation 1006 checked in
+2026-11-21 11:49:32|MAINTENANCE|-|103|Room 103 put under maintenance

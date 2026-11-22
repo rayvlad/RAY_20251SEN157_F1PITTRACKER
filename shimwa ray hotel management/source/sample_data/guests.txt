@@ -1,0 +1,4 @@
+G001|Alice Uwase|0781234567|1199080012345678|alice@mail.com
+G002|Bob Smith|0722000111|P1234567|bob.smith@mail.com
+G003|Chloe Mutesi|0788456789|1198570045612345|chloe@mail.com
+G004|David Kamali|0733111222|PA7654321|
