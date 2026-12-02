@@ -45,3 +45,5 @@ Limitation: driverId is the same number used in the public Kaggle dataset, so a 
 
 **Inconsistent values:**
 - drivers.nationality (original file): 43 distinct values; "Argentine" (24 rows) and "Argentinian " (1 row, with a trailing space) are the same nationality
+  - results: 91 rows repeat a (raceId, driverId) pair that already appeared, all in seasons 1950 to 1978 (for example 1953: 16, 1954: 17, 1955: 18). So that pair is not a unique key; resultId identifies a result. No repeats occur in 2011 to 2024.
+- pit_stops: 0 duplicate (raceId, driverId, stop) combinations, so that combination is a valid key
