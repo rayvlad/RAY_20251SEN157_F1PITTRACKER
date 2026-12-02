@@ -100,7 +100,10 @@ STATUS (key: statusId)
 | statusId | status |
 |---|---|
 | 1 | Finished |
-| (add 2 to 4 more real rows from data/raw/status.csv) | |
+|1,"Finished"
+2,"Disqualified"
+3,"Accident"
+4,"Collision"  | |
 
 RACE after 3NF (key: raceId; circuitId is a foreign key to CIRCUIT)
 
