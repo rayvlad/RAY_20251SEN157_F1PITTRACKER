@@ -35,7 +35,7 @@ Change: I removed the repeating group by giving each pit stop its own row, so ev
 Key: (raceId, driverId, stop).
 
 Note: a result with no pit stop (every race before 2011) would have no row at this stage, and its result would be
-lost. This is one reason RESULT is separated from PIT_STOP at 2NF.
+lost. This is one reason RESULT is separated from PIT_STOP at 2NF. In the raw data, 91 rows in results repeat a (raceId, driverId) pair, all in seasons 1950 to 1978, so resultId, not that pair, identifies a result.
 
 ## 2NF: remove partial dependencies
 
@@ -51,7 +51,7 @@ PIT_STOP (key: raceId, driverId, stop)
 | 1098 | 815 | 2 | 34 | 25.091 |
 | 1098 | 4 | 1 | 14 | 25.800 |
 
-RESULT (key: resultId; (raceId, driverId) is also unique)
+RESULT (key: resultId)
 
 | resultId | raceId | driverId | constructorId | constructor | constructor nationality | statusId | status | grid | position | points | laps |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -77,7 +77,7 @@ DRIVER (key: driverId)
 
 Changes:
 - Circuit, location and country depend only on the race, which is part of the key, so they moved to RACE (partial dependency).
-- Constructor, status, grid, position, points and laps depend on (raceId, driverId) but not on the stop, so they moved to RESULT (partial dependency).
+- Constructor, status, grid, position, points and laps belong to one result (resultId), not to a pit stop, so they moved to RESULT (partial dependency).
 - Driver nationality depends only on the driver, so it moved to DRIVER (partial dependency).
 
 ## 3NF: remove transitive dependencies
