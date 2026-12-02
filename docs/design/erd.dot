@@ -1,0 +1,118 @@
+// F1 Pit Tracker — logical ERD, crow's-foot notation. Render: dot -Tpng -Gdpi=150 erd.dot -o erd.png
+digraph ERD {
+  graph [rankdir=LR, splines=polyline, nodesep=0.5, ranksep=1.3, fontname="Helvetica", pad=0.4,
+         label=<<B>F1 Race Results and Pit-Stop Strategy Tracker: Logical ERD (3NF)</B><BR/><FONT POINT-SIZE="10">Crow's-foot notation · PK = primary key · FK = foreign key · U = unique · * = required · data types added in Phase IV</FONT>>,
+         labelloc=t, fontsize=16];
+  node  [shape=plaintext, fontname="Helvetica", fontsize=10];
+  edge  [dir=both, arrowsize=1.1, penwidth=1.2, color="#333333", fontname="Helvetica", fontsize=9];
+
+  CIRCUIT [label=<
+  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#2F5D8A">
+    <TR><TD BGCOLOR="#2F5D8A"><FONT COLOR="white"><B>CIRCUIT</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B>  circuit_id *</TD></TR>
+    <TR><TD ALIGN="LEFT">name *</TD></TR>
+    <TR><TD ALIGN="LEFT">location *</TD></TR>
+    <TR><TD ALIGN="LEFT">country *</TD></TR>
+  </TABLE>>];
+
+  RACE [label=<
+  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#2F5D8A">
+    <TR><TD BGCOLOR="#2F5D8A"><FONT COLOR="white"><B>RACE</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B>  race_id *</TD></TR>
+    <TR><TD ALIGN="LEFT">season_year * (U with round_no)</TD></TR>
+    <TR><TD ALIGN="LEFT">round_no * (U with season_year)</TD></TR>
+    <TR><TD ALIGN="LEFT"><B>FK</B>  circuit_id *</TD></TR>
+    <TR><TD ALIGN="LEFT">name *</TD></TR>
+    <TR><TD ALIGN="LEFT">race_date *</TD></TR>
+    <TR><TD ALIGN="LEFT">race_time</TD></TR>
+  </TABLE>>];
+
+  DRIVER [label=<
+  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#2F5D8A">
+    <TR><TD BGCOLOR="#2F5D8A"><FONT COLOR="white"><B>DRIVER</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B>  driver_id *</TD></TR>
+    <TR><TD ALIGN="LEFT">driver_code * U</TD></TR>
+    <TR><TD ALIGN="LEFT">nationality *</TD></TR>
+  </TABLE>>];
+
+  CONSTRUCTOR [label=<
+  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#2F5D8A">
+    <TR><TD BGCOLOR="#2F5D8A"><FONT COLOR="white"><B>CONSTRUCTOR</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B>  constructor_id *</TD></TR>
+    <TR><TD ALIGN="LEFT">name *</TD></TR>
+    <TR><TD ALIGN="LEFT">nationality *</TD></TR>
+  </TABLE>>];
+
+  RESULT_STATUS [label=<
+  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#2F5D8A">
+    <TR><TD BGCOLOR="#2F5D8A"><FONT COLOR="white"><B>RESULT_STATUS</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B>  status_id *</TD></TR>
+    <TR><TD ALIGN="LEFT">status * U</TD></TR>
+  </TABLE>>];
+
+  RESULT [label=<
+  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#8A2F2F">
+    <TR><TD BGCOLOR="#8A2F2F"><FONT COLOR="white"><B>RESULT</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B>  result_id *</TD></TR>
+    <TR><TD ALIGN="LEFT"><B>FK</B>  race_id *</TD></TR>
+    <TR><TD ALIGN="LEFT"><B>FK</B>  driver_id *</TD></TR>
+    <TR><TD ALIGN="LEFT"><B>FK</B>  constructor_id *</TD></TR>
+    <TR><TD ALIGN="LEFT"><B>FK</B>  status_id *</TD></TR>
+    <TR><TD ALIGN="LEFT">grid_position *</TD></TR>
+    <TR><TD ALIGN="LEFT">finish_position</TD></TR>
+    <TR><TD ALIGN="LEFT">position_order *</TD></TR>
+    <TR><TD ALIGN="LEFT">points *</TD></TR>
+    <TR><TD ALIGN="LEFT">laps *</TD></TR>
+    <TR><TD ALIGN="LEFT">race_time_ms</TD></TR>
+    <TR><TD ALIGN="LEFT">fastest_lap_no</TD></TR>
+    <TR><TD ALIGN="LEFT">fastest_lap_rank</TD></TR>
+    <TR><TD ALIGN="LEFT">fastest_lap_time</TD></TR>
+  </TABLE>>];
+
+  PIT_STOP [label=<
+  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#8A2F2F">
+    <TR><TD BGCOLOR="#8A2F2F"><FONT COLOR="white"><B>PIT_STOP</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK, FK</B>  race_id *</TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK, FK</B>  driver_id *</TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B>  stop_no *</TD></TR>
+    <TR><TD ALIGN="LEFT">lap_no *</TD></TR>
+    <TR><TD ALIGN="LEFT">duration_ms *</TD></TR>
+  </TABLE>>];
+
+
+  AUDIT_LOG [label=<
+  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#5A5A5A">
+    <TR><TD BGCOLOR="#5A5A5A"><FONT COLOR="white"><B>AUDIT_LOG</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B>  audit_id *</TD></TR>
+    <TR><TD ALIGN="LEFT">result_id * (not enforced)</TD></TR>
+    <TR><TD ALIGN="LEFT">action *</TD></TR>
+    <TR><TD ALIGN="LEFT">column_name</TD></TR>
+    <TR><TD ALIGN="LEFT">old_value</TD></TR>
+    <TR><TD ALIGN="LEFT">new_value</TD></TR>
+    <TR><TD ALIGN="LEFT">changed_by *</TD></TR>
+    <TR><TD ALIGN="LEFT">changed_at *</TD></TR>
+  </TABLE>>];
+
+  // parent ||——o< child : exactly one parent, zero or many children
+  CIRCUIT       -> RACE     [arrowtail=teetee, arrowhead=crowodot, label="hosts"];
+  RACE          -> RESULT   [arrowtail=teetee, arrowhead=crowodot, label="has"];
+  DRIVER        -> RESULT   [arrowtail=teetee, arrowhead=crowodot, label="achieves"];
+  CONSTRUCTOR   -> RESULT   [arrowtail=teetee, arrowhead=crowodot, label="enters"];
+  RESULT_STATUS -> RESULT   [arrowtail=teetee, arrowhead=crowodot, label="classifies"];
+  RACE          -> PIT_STOP [arrowtail=teetee, arrowhead=crowodot, label="has"];
+  DRIVER        -> PIT_STOP [arrowtail=teetee, arrowhead=crowodot, label="makes"];
+  RESULT        -> AUDIT_LOG [arrowtail=teetee, arrowhead=crowodot, style=dashed, label="changes logged (no FK)"];
+
+  { rank=same; CIRCUIT; DRIVER; CONSTRUCTOR; RESULT_STATUS; }
+  { rank=same; RACE; }
+  { rank=same; RESULT; PIT_STOP; }
+
+  legend [label=<
+  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#999999">
+    <TR><TD ALIGN="LEFT"><B>Notation</B></TD></TR>
+    <TR><TD ALIGN="LEFT">|| at the parent: exactly one (mandatory)</TD></TR>
+    <TR><TD ALIGN="LEFT">o&lt; at the child: zero or many</TD></TR>
+    <TR><TD ALIGN="LEFT">dashed line: logical link, no FK constraint</TD></TR>
+    <TR><TD ALIGN="LEFT">Blue: reference data · Red: race data · Grey: filled by triggers</TD></TR>
+  </TABLE>>];
+}

@@ -95,14 +95,14 @@ CONSTRUCTOR (key: constructorId)
 | 9 | Red Bull | Austrian |
 | 117 | Aston Martin | British |
 
-STATUS (key: statusId)
+RESULT_STATUS (key: statusId)
 
 | statusId | status |
 |---|---|
 | 1 | Finished |
-|2,|"Disqualified"|
-|3,|"Accident"|
-| 4,|"Collision"|
+| 2 | Disqualified |
+| 3 | Accident |
+| 4 | Collision |
 
 RACE after 3NF (key: raceId; circuitId is a foreign key to CIRCUIT)
 
@@ -110,7 +110,7 @@ RACE after 3NF (key: raceId; circuitId is a foreign key to CIRCUIT)
 |---|---|---|
 | 1098 | 2023 R1 Bahrain GP | 3 |
 
-RESULT after 3NF (key: resultId; foreign keys to RACE, DRIVER, CONSTRUCTOR and STATUS)
+RESULT after 3NF (key: resultId; foreign keys to RACE, DRIVER, CONSTRUCTOR and RESULT_STATUS)
 
 | resultId | raceId | driverId | constructorId | statusId | grid | position | points | laps |
 |---|---|---|---|---|---|---|---|---|
@@ -121,7 +121,7 @@ RESULT after 3NF (key: resultId; foreign keys to RACE, DRIVER, CONSTRUCTOR and S
 Changes:
 - Circuit, location and country depend on the circuit, not on the race, so they moved from RACE to CIRCUIT (transitive dependency).
 - Constructor name and nationality depend on constructorId, not on the result, so they moved from RESULT to CONSTRUCTOR (transitive dependency).
-- The status text depends on statusId, not on the result, so it moved from RESULT to STATUS (transitive dependency).
+- The status text depends on statusId, not on the result, so it moved from RESULT to RESULT_STATUS (transitive dependency).
 
 ## Nationality
 
@@ -130,4 +130,8 @@ add a table for 43 values without changing any rule. The spelling problem in the
 "Argentinian ") is recorded in the dataset card and will be cleaned in Phase IV.
 
 ## Final tables
-CIRCUIT, CONSTRUCTOR, DRIVER, STATUS, RACE, RESULT, PIT_STOP (7 tables).
+From the raw data (7 tables): CIRCUIT, CONSTRUCTOR, DRIVER, RESULT_STATUS, RACE, RESULT, PIT_STOP.
+
+Filled by the database (1 table): AUDIT_LOG. The audit trigger writes one row for every correction to RESULT. It does not come from the raw files, and it is in 3NF because every column depends only on audit_id.
+
+Total: 8 tables. The logical ERD is in `erd.png` and every column is described in `data_dictionary.md`.

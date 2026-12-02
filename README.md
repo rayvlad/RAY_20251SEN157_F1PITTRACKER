@@ -6,7 +6,6 @@
 **Instructor:** Eric Maniraguha
 
 ## Problem Statement
-## Problem Statement
 
 Formula 1 generates large volumes of race data every season, including results, lap times and pit stops for every Grand Prix since 1950. This data is usually published across separate files and web pages, without a single structured database that consistently validates it. As a result:
 
@@ -24,7 +23,7 @@ To design and implement a reliable Oracle database for Formula 1 race data, usin
 
 **Specific objectives**
 
-Normalize the data. Convert the raw Kaggle F1 files (drivers, constructors, circuits, races, results, pit stops, lap times) into 3NF tables with primary and foreign keys, and document them in an ERD and data dictionary.
+Normalize the data. Convert the raw Kaggle F1 files (drivers, constructors, circuits, races, results, pit stops, status) into 3NF tables with primary and foreign keys, and document them in an ERD and data dictionary.
 Load and validate real data. Load the cleaned data into an Oracle pluggable database and check row counts and values against the source files.
 Build PL/SQL logic. Implement procedures (record_result, record_pit_stop), functions (driver_season_points, avg_pit_duration), cursors for race standings, and a package (f1_pkg) with exception handling.
 Enforce rules and audit changes. Use triggers to block duplicate finishing positions and invalid pit stops, and an audit trigger to log every correction to race results.
@@ -41,7 +40,7 @@ Innovation: Interactive F1 Race Data Application (Oracle APEX)
 An Oracle APEX web application connected directly to the F1 Oracle database. Users can select a season and race to view standings and pit-stop statistics, and compare average pit-stop times between constructors. A race steward can record a new race result or pit stop through a form that calls the PL/SQL procedures record_result and record_pit_stop. All business rules stay in the database: if the data breaks a rule, such as a duplicate finishing position or an invalid pit-stop duration, the trigger or procedure rejects it and the app shows the error message. The app only displays and submits data; it does not enforce rules itself.
 
 ## Planned Tables
-DRIVER, CONSTRUCTOR, CIRCUIT, RACE, RESULT_STATUS, RESULT, PIT_STOP, LAP_TIME, AUDIT_LOG
+DRIVER, CONSTRUCTOR, CIRCUIT, RACE, RESULT_STATUS, RESULT, PIT_STOP, AUDIT_LOG
 
 ## Planned PL/SQL Features
 **Functions**
@@ -115,3 +114,17 @@ This process describes how official Formula 1 race results are confirmed, entere
 - Database System
 - Analysts / Fans
 
+## Phase II – Data Sourcing, Normalization and Logical Design
+
+| Deliverable | File |
+|---|---|
+| Raw data (7 files from the Kaggle download) | [data/raw/](data/raw/) |
+| Dataset card and quality report | [data/dataset_card.md](data/dataset_card.md) |
+| Normalization UNF → 1NF → 2NF → 3NF | [docs/design/normalization.md](docs/design/normalization.md) |
+| Field mapping (every raw field mapped or dropped) | [docs/design/field_mapping.md](docs/design/field_mapping.md) |
+| Logical ERD (crow's foot) | [docs/design/erd.png](docs/design/erd.png) |
+| Data dictionary | [docs/design/data_dictionary.md](docs/design/data_dictionary.md) |
+
+**Tables (3NF):** CIRCUIT, CONSTRUCTOR, DRIVER, RESULT_STATUS, RACE, RESULT, PIT_STOP, and AUDIT_LOG (filled by the audit trigger).
+
+**Key findings from the data:** pit-stop durations are stored in two text formats, so the clean `milliseconds` column is used instead. Shared drives in 1950–1961 give 82 results a repeated finishing position, so the duplicate-position trigger applies to new results only. Lap times were left out of scope (see the dataset card).

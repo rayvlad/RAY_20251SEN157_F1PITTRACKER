@@ -86,4 +86,30 @@ Row counts for missing values come from the quality report in data/dataset_card.
 | fastestLap | RESULT.fastest_lap_no | text to number; 18,507 missing |
 | rank | RESULT.fastest_lap_rank | text to number; 18,249 missing |
 | fastestLapTime | RESULT.fastest_lap_time | text (minutes:seconds) to number; 18,507 missing |
-| fastestLapSpeed |
+| fastestLapSpeed | dropped | average speed of the fastest lap; no planned feature uses it; 18,507 missing |
+| statusId | RESULT.status_id (foreign key to RESULT_STATUS) | text to number |
+
+## status.csv (2 columns)
+
+| Raw field | Target table.column | Conversion or reason |
+|---|---|---|
+| statusId | RESULT_STATUS.status_id | text to number |
+| status | RESULT_STATUS.status | none |
+
+## pit_stops.csv (7 columns)
+
+| Raw field | Target table.column | Conversion or reason |
+|---|---|---|
+| raceId | PIT_STOP.race_id (foreign key to RACE) | text to number |
+| driverId | PIT_STOP.driver_id (foreign key to DRIVER) | text to number |
+| stop | PIT_STOP.stop_no | text to number |
+| lap | PIT_STOP.lap_no | text to number |
+| time | dropped | time of day of the stop; no planned feature uses it |
+| duration | dropped | repeats milliseconds as text, and 517 of 11,371 values use a different (minutes:seconds) format |
+| milliseconds | PIT_STOP.duration_ms | text to number; never missing |
+
+## Not loaded from any file
+
+| Target table | Why |
+|---|---|
+| AUDIT_LOG | filled by the audit trigger when a result is corrected |
