@@ -100,10 +100,9 @@ STATUS (key: statusId)
 | statusId | status |
 |---|---|
 | 1 | Finished |
-|1,"Finished"
-2,"Disqualified"
-3,"Accident"
-4,"Collision"  | |
+|2,|"Disqualified"|
+|3,|"Accident"|
+| 4,|"Collision"|
 
 RACE after 3NF (key: raceId; circuitId is a foreign key to CIRCUIT)
 
