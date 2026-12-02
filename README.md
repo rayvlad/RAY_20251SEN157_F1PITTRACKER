@@ -90,3 +90,27 @@ Custom exceptions for unknown driver, unknown race, duplicate position and inval
 5. Sasikumar, A., Leema, A. A., & Balakrishnan, P. (2025). Data-driven pit stop decision support for Formula 1 using deep learning models. *Frontiers in Artificial Intelligence, 8*, Article 1673148. https://doi.org/10.3389/frai.2025.1673148
 
 6. Thomas, D., Jiang, J., Kori, A., Russo, A., Winkler, S., Sale, S., McMillan, J., Belardinelli, F., & Rago, A. (2026). Race strategy reinforcement learning: Optimising pitstop strategy with emergent tactics in Formula One. *Machine Learning, 115*, Article 146. https://doi.org/10.1007/s10994-026-07081-3
+   
+## Phase I – Business Process Modeling
+
+### Selected Business Process
+
+F1 Race Result Submission, Validation and Championship Standings Generation.
+
+### Process Overview
+
+This process describes how official Formula 1 race results are confirmed, entered, validated, stored and used to generate driver and constructor championship standings.
+
+### Diagram and Documentation
+
+- **Diagram tool:** diagrams.net (draw.io)
+- **Business Process Diagram:** `docs/business_process/business_process_diagram.pdf`
+- **Business Process Explanation:** `docs/business_process/business_process_explanation.pdf`
+
+### Key Actors
+
+- FIA / Race Officials
+- Data Administrator
+- Database System
+- Analysts / Fans
+
