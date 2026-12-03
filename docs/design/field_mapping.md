@@ -76,7 +76,7 @@ Row counts for missing values come from the quality report in data/dataset_card.
 | constructorId | RESULT.constructor_id (foreign key to CONSTRUCTOR) | text to number |
 | number | dropped | a car number is publicly tied to one driver, the same reason drivers.number was removed |
 | grid | RESULT.grid_position | text to number |
-| position | RESULT.finish_position | text to number; 10,953 of 26,759 missing (unclassified drivers) |
+| position | RESULT.finish_position | text to number; 10,953 of 26,759 missing (unclassified drivers) ; 82 repeated race-and-position pairs among classified drivers, all in seasons 1950 to 1961 |
 | positionText | dropped | repeats position and status information |
 | positionOrder | RESULT.position_order | text to number; never missing, but not unique within a race (123 repeats, all in seasons 1950 to 1964), so it cannot be a unique key |
 | points | RESULT.points | text to number |
