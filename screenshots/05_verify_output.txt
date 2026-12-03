@@ -1,0 +1,66 @@
+===== Session: who, where, when =====
+
+CON_NAME                                                                                                                                                                                                
+------------------------------                                                                                                                                                                          
+TUE_20251SEN157_RAY_F1PIT_DB                                                                                                                                                                            
+USER is "RAY_ADMIN"
+
+VERIFIED_AT                                                                                                                                                                                             
+-------------------                                                                                                                                                                                     
+2026-12-03 15:45:33                                                                                                                                                                                     
+
+1 row selected.
+
+
+===== 1. The PDB exists and is open =====
+
+    CON_ID NAME                                OPEN_MODE    OPENED_AT                                                                                                                                   
+---------- ----------------------------------- ------------ -------------------                                                                                                                         
+         4 TUE_20251SEN157_RAY_F1PIT_DB        READ WRITE   2026-12-03 15:38:40                                                                                                                         
+
+1 row selected.
+
+
+===== 2. Admin user: default and temporary tablespaces, and quotas =====
+
+USERNAME        DEFAULT_TABLESPACE   TEMPORARY_TABLESPACE ACCOUNT_STATUS                                                                                                                                
+--------------- -------------------- -------------------- --------------------------------                                                                                                              
+RAY_ADMIN       F1PIT_DATA           F1PIT_TEMP           OPEN                                                                                                                                          
+
+1 row selected.
+
+
+TABLESPACE_NAME QUOTA                                                                                                                                                                                   
+--------------- ------------                                                                                                                                                                            
+F1PIT_DATA      UNLIMITED                                                                                                                                                                               
+F1PIT_IDX       UNLIMITED                                                                                                                                                                               
+
+2 rows selected.
+
+
+GRANTED_ROLE                                                                                                                                                                                            
+---------------                                                                                                                                                                                         
+DBA                                                                                                                                                                                                     
+
+1 row selected.
+
+
+===== 3. Tablespaces: size, autoextend, increment and maximum size =====
+
+TABLESPACE_NAME    SIZE_MB AUT    NEXT_MB     MAX_MB CONTENTS                                                                                                                                           
+--------------- ---------- --- ---------- ---------- ---------------------                                                                                                                              
+F1PIT_DATA             100 YES         10       1024 PERMANENT                                                                                                                                          
+F1PIT_IDX               50 YES         10        500 PERMANENT                                                                                                                                          
+F1PIT_TEMP              50 YES         10        500 TEMPORARY                                                                                                                                          
+
+3 rows selected.
+
+
+===== 4. Archive log mode of the database (CDB-wide setting) =====
+
+CDB_NAME  LOG_MODE                                                                                                                                                                                      
+--------- ------------                                                                                                                                                                                  
+XE        ARCHIVELOG                                                                                                                                                                                    
+
+1 row selected.
+
