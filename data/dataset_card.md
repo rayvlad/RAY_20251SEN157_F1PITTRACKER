@@ -54,3 +54,7 @@ Limitation: driverId is the same number used in the public Kaggle dataset, so a 
 - pit_stops.lap: 0 stops on a lap beyond the longest race distance (maximum laps in results) for that race
 - races: 0 repeated (year, round) combinations
 - status: 0 repeated status names
+
+  - races: 0 repeated (year, round) pairs; status: 0 repeated status texts
+- results: 91 rows repeat a (raceId, driverId) pair (seasons 1950 to 1978)
+- results: 123 rows repeat a (raceId, positionOrder) pair and 82 repeat a (raceId, position) pair among classified drivers; all of them are in seasons 1950 to 1964, none from 1965 onward
