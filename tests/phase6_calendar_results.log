@@ -1,0 +1,26 @@
+PASS: weekend INSERT allowed.                                                                                           
+PASS: compound trigger processed the weekend UPDATE.                                                                    
+ORA-20101: INSERT on CONSTRUCTOR denied: Weekday (Monday through Friday).
+ORA-06512: at "RAY_ADMIN.F1_WRITE_POLICY",    
+line 55
+ORA-06512: at "RAY_ADMIN.TRG_F1_GUARD_CONSTRUCTOR", line 5
+ORA-04088: error during execution of trigger         
+'RAY_ADMIN.TRG_F1_GUARD_CONSTRUCTOR'                                                                                    
+ORA-20101: UPDATE on CONSTRUCTOR denied: Weekday (Monday through Friday).
+ORA-06512: at "RAY_ADMIN.F1_WRITE_POLICY",    
+line 55
+ORA-06512: at "RAY_ADMIN.TRG_F1_GUARD_CONSTRUCTOR", line 7
+ORA-04088: error during execution of trigger         
+'RAY_ADMIN.TRG_F1_GUARD_CONSTRUCTOR'                                                                                    
+ORA-20101: DELETE on CONSTRUCTOR denied: Weekday (Monday through Friday).
+ORA-06512: at "RAY_ADMIN.F1_WRITE_POLICY",    
+line 55
+ORA-06512: at "RAY_ADMIN.TRG_F1_GUARD_CONSTRUCTOR", line 9
+ORA-04088: error during execution of trigger         
+'RAY_ADMIN.TRG_F1_GUARD_CONSTRUCTOR'                                                                                    
+ORA-20101: INSERT on CONSTRUCTOR denied: Public holiday.                                                                
+Audit survived rollback: denied=4, allowed=2, compound statement=1                                                      
+PASS: calendar tests and persistent audit.                                                                              
+
+PL/SQL procedure successfully completed.
+

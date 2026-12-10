@@ -1,0 +1,5 @@
+PASS: direct table UPDATE blocked. ORA-00942: table or view does not exist      
+PASS: quote-containing input matched 0 rows.                                    
+
+PL/SQL procedure successfully completed.
+
