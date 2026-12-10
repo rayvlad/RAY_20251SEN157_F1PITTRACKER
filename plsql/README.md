@@ -63,10 +63,17 @@ Use verb-led snake_case names for procedures, calculation or lookup names for fu
 
 ## Run on the Phase IV database
 
-Start SQL*Plus from the project directory in a fresh session. Connect as the schema owner using the password prompt. The install scripts require the existing Phase IV tables and sequences.
+Start Windows CMD in the project folder. Run `cd plsql`, then connect to Oracle
+as the schema owner using the password prompt. At `SQL>`, run:
 
 ```sql
-@plsql/install.sql
+@install.sql
+```
+
+When all 10 objects are `VALID`, type `exit` to return to CMD. Run `cd ..` to
+return to the project root, then reconnect to Oracle. At `SQL>`, run:
+
+```sql
 @tests/01_phase5_tests.sql
 @tests/02_phase5_atomicity.sql
 SHOW CON_NAME
@@ -74,8 +81,3 @@ SHOW CON_NAME
 @plsql/analytics/12_previous_stop.sql
 @plsql/analytics/13_running_points.sql
 ```
-
-- Installation should display 10 VALID objects. Keep the compilation output as evidence.
-- The first test script prints expected and actual values and removes its fixture. The second test script temporarily creates an audit failure trigger scoped to the marked test session and drops it when complete. Run both before installing Phase VI triggers. If a session is interrupted during the atomicity test, check whether the test trigger still exists before rerunning.
-- Test logs are written under `tests/`. Capture screenshots from your PDB and submit actual results after reviewing the logs.
-- The Phase V audit row describes a points correction. Phase VI will separately audit whether a DML attempt was allowed or denied.
