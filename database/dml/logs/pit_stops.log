@@ -1,0 +1,57 @@
+
+SQL*Loader: Release 21.0.0.0.0 - Production on Fri Dec 4 13:43:16 2026
+Version 21.3.0.0.0
+
+Copyright (c) 1982, 2021, Oracle and/or its affiliates.  All rights reserved.
+
+Control File:   database\dml\ctl\pit_stops.ctl
+Character Set UTF8 specified for all input.
+
+Data File:      data/raw/pit_stops.csv
+  Bad File:     database/dml/logs/pit_stops.bad
+  Discard File:  none specified
+ 
+ (Allow all discards)
+
+Number to load: ALL
+Number to skip: 1
+Errors allowed: 1000
+Bind array:     250 rows, maximum of 1048576 bytes
+Continuation:    none specified
+Path used:      Conventional
+Silent options: FEEDBACK
+Table STG_PIT_STOPS, loaded from every logical record.
+Insert option in effect for this table: TRUNCATE
+TRAILING NULLCOLS option in effect
+
+   Column Name                  Position   Len  Term Encl Datatype
+------------------------------ ---------- ----- ---- ---- ---------------------
+RACE_ID                             FIRST    40   ,  O(") CHARACTER            
+DRIVER_ID                            NEXT    40   ,  O(") CHARACTER            
+STOP_NO                              NEXT    40   ,  O(") CHARACTER            
+LAP_NO                               NEXT    40   ,  O(") CHARACTER            
+TIME_TEXT                            NEXT    40   ,  O(") CHARACTER            
+DURATION                             NEXT    40   ,  O(") CHARACTER            
+MILLISECONDS                         NEXT    40   ,  O(") CHARACTER            
+
+
+Table STG_PIT_STOPS:
+  11371 Rows successfully loaded.
+  0 Rows not loaded due to data errors.
+  0 Rows not loaded because all WHEN clauses were failed.
+  0 Rows not loaded because all fields were null.
+
+
+Space allocated for bind array:                  73500 bytes(250 rows)
+Read   buffer bytes: 1048576
+
+Total logical records skipped:          1
+Total logical records read:         11371
+Total logical records rejected:         0
+Total logical records discarded:        0
+
+Run began on Fri Dec 04 13:43:16 2026
+Run ended on Fri Dec 04 13:43:16 2026
+
+Elapsed time was:     00:00:00.44
+CPU time was:         00:00:00.07

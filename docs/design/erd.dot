@@ -1,118 +1,44 @@
-// F1 Pit Tracker — logical ERD, crow's-foot notation. Render: dot -Tpng -Gdpi=150 erd.dot -o erd.png
+// Ray - F1 Race Results and Pit-Stop Strategy Tracker - Final ERD (Phase IV). Render: dot -Tpng -Gdpi=150 erd.dot -o erd.png
 digraph ERD {
-  graph [rankdir=LR, splines=polyline, nodesep=0.5, ranksep=1.3, fontname="Helvetica", pad=0.4,
-         label=<<B>F1 Race Results and Pit-Stop Strategy Tracker: Logical ERD (3NF)</B><BR/><FONT POINT-SIZE="10">Crow's-foot notation · PK = primary key · FK = foreign key · U = unique · * = required · data types added in Phase IV</FONT>>,
+  graph [rankdir=LR, splines=polyline, nodesep=0.45, ranksep=1.1, fontname="Helvetica", pad=0.4,
+         label=<<B>F1 Race Results and Pit-Stop Strategy Tracker: Final ERD (Oracle, 3NF)</B><BR/><FONT POINT-SIZE="10">PDB tue_20251sen157_ray_f1pit_db · schema ray_admin · tables in F1PIT_DATA, indexes in F1PIT_IDX</FONT>>,
          labelloc=t, fontsize=16];
-  node  [shape=plaintext, fontname="Helvetica", fontsize=10];
-  edge  [dir=both, arrowsize=1.1, penwidth=1.2, color="#333333", fontname="Helvetica", fontsize=9];
+  node [shape=plaintext, fontname="Helvetica", fontsize=9];
+  edge [dir=both, arrowsize=1.0, penwidth=1.2, color="#333333", fontname="Helvetica", fontsize=9];
+  CIRCUIT [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#2F5D8A"><TR><TD COLSPAN="3" BGCOLOR="#2F5D8A"><FONT COLOR="white"><B>CIRCUIT</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B></TD><TD ALIGN="LEFT">circuit_id *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(6)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>UQ</B></TD><TD ALIGN="LEFT">name *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">VARCHAR2(60 CHAR)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B> </B></TD><TD ALIGN="LEFT">location *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">VARCHAR2(40 CHAR)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B> </B></TD><TD ALIGN="LEFT">country *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">VARCHAR2(30 CHAR)</FONT></TD></TR></TABLE>>];
+  DRIVER [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#2F5D8A"><TR><TD COLSPAN="3" BGCOLOR="#2F5D8A"><FONT COLOR="white"><B>DRIVER</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B></TD><TD ALIGN="LEFT">driver_id *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(6)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>UQ, CK</B></TD><TD ALIGN="LEFT">driver_code *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">VARCHAR2(5)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B> </B></TD><TD ALIGN="LEFT">nationality *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">VARCHAR2(30 CHAR)</FONT></TD></TR></TABLE>>];
+  CONSTRUCTOR [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#2F5D8A"><TR><TD COLSPAN="3" BGCOLOR="#2F5D8A"><FONT COLOR="white"><B>CONSTRUCTOR</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B></TD><TD ALIGN="LEFT">constructor_id *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(6)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>UQ</B></TD><TD ALIGN="LEFT">name *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">VARCHAR2(50 CHAR)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B> </B></TD><TD ALIGN="LEFT">nationality *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">VARCHAR2(30 CHAR)</FONT></TD></TR></TABLE>>];
+  RESULT_STATUS [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#2F5D8A"><TR><TD COLSPAN="3" BGCOLOR="#2F5D8A"><FONT COLOR="white"><B>RESULT_STATUS</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B></TD><TD ALIGN="LEFT">status_id *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(4)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>UQ</B></TD><TD ALIGN="LEFT">status *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">VARCHAR2(30 CHAR)</FONT></TD></TR></TABLE>>];
+  RACE [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#2F5D8A"><TR><TD COLSPAN="3" BGCOLOR="#2F5D8A"><FONT COLOR="white"><B>RACE</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B></TD><TD ALIGN="LEFT">race_id *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(6)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>UQ, CK</B></TD><TD ALIGN="LEFT">season_year *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(4)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>UQ, CK</B></TD><TD ALIGN="LEFT">round_no *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(2)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>FK</B></TD><TD ALIGN="LEFT">circuit_id *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(6)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B> </B></TD><TD ALIGN="LEFT">name *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">VARCHAR2(60 CHAR)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>CK</B></TD><TD ALIGN="LEFT">race_date *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">DATE</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>CK</B></TD><TD ALIGN="LEFT">race_time</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">VARCHAR2(8)</FONT></TD></TR><TR><TD COLSPAN="3" ALIGN="LEFT" BGCOLOR="#F3F3F3"><I>UQ (season_year, round_no)</I></TD></TR></TABLE>>];
+  RESULT [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#8A2F2F"><TR><TD COLSPAN="3" BGCOLOR="#8A2F2F"><FONT COLOR="white"><B>RESULT</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B></TD><TD ALIGN="LEFT">result_id *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(8)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>FK</B></TD><TD ALIGN="LEFT">race_id *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(6)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>FK</B></TD><TD ALIGN="LEFT">driver_id *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(6)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>FK</B></TD><TD ALIGN="LEFT">constructor_id *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(6)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>FK</B></TD><TD ALIGN="LEFT">status_id</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(4)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>CK</B></TD><TD ALIGN="LEFT">grid_position *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(2)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>CK</B></TD><TD ALIGN="LEFT">finish_position</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(2)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>CK</B></TD><TD ALIGN="LEFT">position_order *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(2)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>CK, DF</B></TD><TD ALIGN="LEFT">points *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(5,2)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>CK, DF</B></TD><TD ALIGN="LEFT">laps *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(3)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>CK</B></TD><TD ALIGN="LEFT">race_time_ms</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(9)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>CK</B></TD><TD ALIGN="LEFT">fastest_lap_no</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(3)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>CK</B></TD><TD ALIGN="LEFT">fastest_lap_rank</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(2)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>CK</B></TD><TD ALIGN="LEFT">fastest_lap_time</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(7,3)</FONT></TD></TR><TR><TD COLSPAN="3" ALIGN="LEFT" BGCOLOR="#F3F3F3"><I>(race_id, finish_position) not unique: shared drives 1950-61</I></TD></TR></TABLE>>];
+  PIT_STOP [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#8A2F2F"><TR><TD COLSPAN="3" BGCOLOR="#8A2F2F"><FONT COLOR="white"><B>PIT_STOP</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK, FK</B></TD><TD ALIGN="LEFT">race_id *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(6)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK, FK</B></TD><TD ALIGN="LEFT">driver_id *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(6)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK, CK</B></TD><TD ALIGN="LEFT">stop_no *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(2)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>CK</B></TD><TD ALIGN="LEFT">lap_no *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(3)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>CK</B></TD><TD ALIGN="LEFT">duration_ms *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(8)</FONT></TD></TR><TR><TD COLSPAN="3" ALIGN="LEFT" BGCOLOR="#F3F3F3"><I>PK (race_id, driver_id, stop_no)</I></TD></TR></TABLE>>];
+  AUDIT_LOG [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#5A5A5A"><TR><TD COLSPAN="3" BGCOLOR="#5A5A5A"><FONT COLOR="white"><B>AUDIT_LOG</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B></TD><TD ALIGN="LEFT">audit_id *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(10)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B> </B></TD><TD ALIGN="LEFT">result_id * (no FK)</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(8)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>CK</B></TD><TD ALIGN="LEFT">action *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">VARCHAR2(6)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>CK</B></TD><TD ALIGN="LEFT">column_name</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">VARCHAR2(30)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B> </B></TD><TD ALIGN="LEFT">old_value</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">VARCHAR2(100 CHAR)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B> </B></TD><TD ALIGN="LEFT">new_value</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">VARCHAR2(100 CHAR)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>DF</B></TD><TD ALIGN="LEFT">changed_by *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">VARCHAR2(128)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>DF</B></TD><TD ALIGN="LEFT">changed_at *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">TIMESTAMP</FONT></TD></TR><TR><TD COLSPAN="3" ALIGN="LEFT" BGCOLOR="#F3F3F3"><I>filled by the audit trigger (later phase)</I></TD></TR></TABLE>>];
 
-  CIRCUIT [label=<
-  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#2F5D8A">
-    <TR><TD BGCOLOR="#2F5D8A"><FONT COLOR="white"><B>CIRCUIT</B></FONT></TD></TR>
-    <TR><TD ALIGN="LEFT"><B>PK</B>  circuit_id *</TD></TR>
-    <TR><TD ALIGN="LEFT">name *</TD></TR>
-    <TR><TD ALIGN="LEFT">location *</TD></TR>
-    <TR><TD ALIGN="LEFT">country *</TD></TR>
-  </TABLE>>];
-
-  RACE [label=<
-  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#2F5D8A">
-    <TR><TD BGCOLOR="#2F5D8A"><FONT COLOR="white"><B>RACE</B></FONT></TD></TR>
-    <TR><TD ALIGN="LEFT"><B>PK</B>  race_id *</TD></TR>
-    <TR><TD ALIGN="LEFT">season_year * (U with round_no)</TD></TR>
-    <TR><TD ALIGN="LEFT">round_no * (U with season_year)</TD></TR>
-    <TR><TD ALIGN="LEFT"><B>FK</B>  circuit_id *</TD></TR>
-    <TR><TD ALIGN="LEFT">name *</TD></TR>
-    <TR><TD ALIGN="LEFT">race_date *</TD></TR>
-    <TR><TD ALIGN="LEFT">race_time</TD></TR>
-  </TABLE>>];
-
-  DRIVER [label=<
-  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#2F5D8A">
-    <TR><TD BGCOLOR="#2F5D8A"><FONT COLOR="white"><B>DRIVER</B></FONT></TD></TR>
-    <TR><TD ALIGN="LEFT"><B>PK</B>  driver_id *</TD></TR>
-    <TR><TD ALIGN="LEFT">driver_code * U</TD></TR>
-    <TR><TD ALIGN="LEFT">nationality *</TD></TR>
-  </TABLE>>];
-
-  CONSTRUCTOR [label=<
-  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#2F5D8A">
-    <TR><TD BGCOLOR="#2F5D8A"><FONT COLOR="white"><B>CONSTRUCTOR</B></FONT></TD></TR>
-    <TR><TD ALIGN="LEFT"><B>PK</B>  constructor_id *</TD></TR>
-    <TR><TD ALIGN="LEFT">name *</TD></TR>
-    <TR><TD ALIGN="LEFT">nationality *</TD></TR>
-  </TABLE>>];
-
-  RESULT_STATUS [label=<
-  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#2F5D8A">
-    <TR><TD BGCOLOR="#2F5D8A"><FONT COLOR="white"><B>RESULT_STATUS</B></FONT></TD></TR>
-    <TR><TD ALIGN="LEFT"><B>PK</B>  status_id *</TD></TR>
-    <TR><TD ALIGN="LEFT">status * U</TD></TR>
-  </TABLE>>];
-
-  RESULT [label=<
-  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#8A2F2F">
-    <TR><TD BGCOLOR="#8A2F2F"><FONT COLOR="white"><B>RESULT</B></FONT></TD></TR>
-    <TR><TD ALIGN="LEFT"><B>PK</B>  result_id *</TD></TR>
-    <TR><TD ALIGN="LEFT"><B>FK</B>  race_id *</TD></TR>
-    <TR><TD ALIGN="LEFT"><B>FK</B>  driver_id *</TD></TR>
-    <TR><TD ALIGN="LEFT"><B>FK</B>  constructor_id *</TD></TR>
-    <TR><TD ALIGN="LEFT"><B>FK</B>  status_id *</TD></TR>
-    <TR><TD ALIGN="LEFT">grid_position *</TD></TR>
-    <TR><TD ALIGN="LEFT">finish_position</TD></TR>
-    <TR><TD ALIGN="LEFT">position_order *</TD></TR>
-    <TR><TD ALIGN="LEFT">points *</TD></TR>
-    <TR><TD ALIGN="LEFT">laps *</TD></TR>
-    <TR><TD ALIGN="LEFT">race_time_ms</TD></TR>
-    <TR><TD ALIGN="LEFT">fastest_lap_no</TD></TR>
-    <TR><TD ALIGN="LEFT">fastest_lap_rank</TD></TR>
-    <TR><TD ALIGN="LEFT">fastest_lap_time</TD></TR>
-  </TABLE>>];
-
-  PIT_STOP [label=<
-  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#8A2F2F">
-    <TR><TD BGCOLOR="#8A2F2F"><FONT COLOR="white"><B>PIT_STOP</B></FONT></TD></TR>
-    <TR><TD ALIGN="LEFT"><B>PK, FK</B>  race_id *</TD></TR>
-    <TR><TD ALIGN="LEFT"><B>PK, FK</B>  driver_id *</TD></TR>
-    <TR><TD ALIGN="LEFT"><B>PK</B>  stop_no *</TD></TR>
-    <TR><TD ALIGN="LEFT">lap_no *</TD></TR>
-    <TR><TD ALIGN="LEFT">duration_ms *</TD></TR>
-  </TABLE>>];
-
-
-  AUDIT_LOG [label=<
-  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#5A5A5A">
-    <TR><TD BGCOLOR="#5A5A5A"><FONT COLOR="white"><B>AUDIT_LOG</B></FONT></TD></TR>
-    <TR><TD ALIGN="LEFT"><B>PK</B>  audit_id *</TD></TR>
-    <TR><TD ALIGN="LEFT">result_id * (not enforced)</TD></TR>
-    <TR><TD ALIGN="LEFT">action *</TD></TR>
-    <TR><TD ALIGN="LEFT">column_name</TD></TR>
-    <TR><TD ALIGN="LEFT">old_value</TD></TR>
-    <TR><TD ALIGN="LEFT">new_value</TD></TR>
-    <TR><TD ALIGN="LEFT">changed_by *</TD></TR>
-    <TR><TD ALIGN="LEFT">changed_at *</TD></TR>
-  </TABLE>>];
-
-  // parent ||——o< child : exactly one parent, zero or many children
-  CIRCUIT       -> RACE     [arrowtail=teetee, arrowhead=crowodot, label="hosts"];
-  RACE          -> RESULT   [arrowtail=teetee, arrowhead=crowodot, label="has"];
-  DRIVER        -> RESULT   [arrowtail=teetee, arrowhead=crowodot, label="achieves"];
-  CONSTRUCTOR   -> RESULT   [arrowtail=teetee, arrowhead=crowodot, label="enters"];
-  RESULT_STATUS -> RESULT   [arrowtail=teetee, arrowhead=crowodot, label="classifies"];
-  RACE          -> PIT_STOP [arrowtail=teetee, arrowhead=crowodot, label="has"];
-  DRIVER        -> PIT_STOP [arrowtail=teetee, arrowhead=crowodot, label="makes"];
-  RESULT        -> AUDIT_LOG [arrowtail=teetee, arrowhead=crowodot, style=dashed, label="changes logged (no FK)"];
+  CIRCUIT       -> RACE      [arrowtail=teetee, arrowhead=crowodot, label="hosts\nNO ACTION"];
+  RACE          -> RESULT    [arrowtail=teetee, arrowhead=crowodot, label="has\nON DELETE CASCADE"];
+  DRIVER        -> RESULT    [arrowtail=teetee, arrowhead=crowodot, label="achieves\nNO ACTION"];
+  CONSTRUCTOR   -> RESULT    [arrowtail=teetee, arrowhead=crowodot, label="enters\nNO ACTION"];
+  RESULT_STATUS -> RESULT    [arrowtail=teeodot, arrowhead=crowodot, label="classifies\nON DELETE SET NULL"];
+  RACE          -> PIT_STOP  [arrowtail=teetee, arrowhead=crowodot, label="has\nON DELETE CASCADE"];
+  DRIVER        -> PIT_STOP  [arrowtail=teetee, arrowhead=crowodot, label="makes\nNO ACTION"];
+  RESULT        -> AUDIT_LOG [arrowtail=teetee, arrowhead=crowodot, style=dashed, label="changes logged\n(no FK)"];
 
   { rank=same; CIRCUIT; DRIVER; CONSTRUCTOR; RESULT_STATUS; }
-  { rank=same; RACE; }
   { rank=same; RESULT; PIT_STOP; }
 
   legend [label=<
-  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#999999">
-    <TR><TD ALIGN="LEFT"><B>Notation</B></TD></TR>
-    <TR><TD ALIGN="LEFT">|| at the parent: exactly one (mandatory)</TD></TR>
-    <TR><TD ALIGN="LEFT">o&lt; at the child: zero or many</TD></TR>
-    <TR><TD ALIGN="LEFT">dashed line: logical link, no FK constraint</TD></TR>
-    <TR><TD ALIGN="LEFT">Blue: reference data · Red: race data · Grey: filled by triggers</TD></TR>
+  <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3" COLOR="#999999">
+    <TR><TD COLSPAN="2" ALIGN="LEFT"><B>Notation</B></TD></TR>
+    <TR><TD ALIGN="LEFT">PK / FK</TD><TD ALIGN="LEFT">Primary key / foreign key</TD></TR>
+    <TR><TD ALIGN="LEFT">UQ</TD><TD ALIGN="LEFT">Unique constraint</TD></TR>
+    <TR><TD ALIGN="LEFT">CK</TD><TD ALIGN="LEFT">Check constraint</TD></TR>
+    <TR><TD ALIGN="LEFT">DF</TD><TD ALIGN="LEFT">DEFAULT value</TD></TR>
+    <TR><TD ALIGN="LEFT">*</TD><TD ALIGN="LEFT">NOT NULL</TD></TR>
+    <TR><TD ALIGN="LEFT">||</TD><TD ALIGN="LEFT">Exactly one (mandatory)</TD></TR>
+    <TR><TD ALIGN="LEFT">|o</TD><TD ALIGN="LEFT">Zero or one (optional)</TD></TR>
+    <TR><TD ALIGN="LEFT">o&lt;</TD><TD ALIGN="LEFT">Zero or many (optional)</TD></TR>
+    <TR><TD ALIGN="LEFT">Edge label</TD><TD ALIGN="LEFT">Relationship and delete rule</TD></TR>
+    <TR><TD ALIGN="LEFT">dashed</TD><TD ALIGN="LEFT">Logical link, no FK</TD></TR>
+    <TR><TD ALIGN="LEFT">Colours</TD><TD ALIGN="LEFT">Blue: reference · Red: race data · Grey: trigger</TD></TR>
   </TABLE>>];
 }

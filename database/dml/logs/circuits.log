@@ -1,0 +1,59 @@
+
+SQL*Loader: Release 21.0.0.0.0 - Production on Fri Dec 4 13:43:11 2026
+Version 21.3.0.0.0
+
+Copyright (c) 1982, 2021, Oracle and/or its affiliates.  All rights reserved.
+
+Control File:   database\dml\ctl\circuits.ctl
+Character Set UTF8 specified for all input.
+
+Data File:      data/raw/circuits.csv
+  Bad File:     database/dml/logs/circuits.bad
+  Discard File:  none specified
+ 
+ (Allow all discards)
+
+Number to load: ALL
+Number to skip: 1
+Errors allowed: 1000
+Bind array:     250 rows, maximum of 1048576 bytes
+Continuation:    none specified
+Path used:      Conventional
+Silent options: FEEDBACK
+Table STG_CIRCUITS, loaded from every logical record.
+Insert option in effect for this table: TRUNCATE
+TRAILING NULLCOLS option in effect
+
+   Column Name                  Position   Len  Term Encl Datatype
+------------------------------ ---------- ----- ---- ---- ---------------------
+CIRCUIT_ID                          FIRST    40   ,  O(") CHARACTER            
+CIRCUIT_REF                          NEXT    60   ,  O(") CHARACTER            
+NAME                                 NEXT   120   ,  O(") CHARACTER            
+LOCATION                             NEXT   120   ,  O(") CHARACTER            
+COUNTRY                              NEXT    60   ,  O(") CHARACTER            
+LAT                                  NEXT    40   ,  O(") CHARACTER            
+LNG                                  NEXT    40   ,  O(") CHARACTER            
+ALT                                  NEXT    40   ,  O(") CHARACTER            
+URL                                  NEXT   300   ,  O(") CHARACTER            
+
+
+Table STG_CIRCUITS:
+  77 Rows successfully loaded.
+  0 Rows not loaded due to data errors.
+  0 Rows not loaded because all WHEN clauses were failed.
+  0 Rows not loaded because all fields were null.
+
+
+Space allocated for bind array:                 209500 bytes(250 rows)
+Read   buffer bytes: 1048576
+
+Total logical records skipped:          1
+Total logical records read:            77
+Total logical records rejected:         0
+Total logical records discarded:        0
+
+Run began on Fri Dec 04 13:43:11 2026
+Run ended on Fri Dec 04 13:43:14 2026
+
+Elapsed time was:     00:00:03.20
+CPU time was:         00:00:00.08
