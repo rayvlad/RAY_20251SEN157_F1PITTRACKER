@@ -1,0 +1,51 @@
+standings edge: empty race preserves input count | expected=5 | actual=5                                                
+result normal: generated ID | expected=1 | actual=1                                                                     
+status normal: existing status | expected=1 | actual=1                                                                  
+points normal | expected=25 | actual=25                                                                                 
+average edge: no stops | expected=NULL | actual=NULL                                                                    
+valid stop normal | expected=1 | actual=1                                                                               
+valid stop edge: final lap | expected=1 | actual=1                                                                      
+valid stop invalid: zero duration | expected=0 | actual=0                                                               
+pit stop normal and edge: average seconds | expected=21 | actual=21                                                     
+points edge: no results | expected=0 | actual=0                                                                         
+result edge: unclassified with unset status | expected=1 | actual=1                                                     
+1 | D001 | 25                                                                                                           
+2 | D002 | 0                                                                                                            
+standings normal: accumulated two rows | expected=7 | actual=7                                                          
+correction normal: points | expected=18 | actual=18                                                                     
+correction edge: zero points | expected=0 | actual=0                                                                    
+correction: two audit rows | expected=2 | actual=2                                                                      
+duplicate result | expected=-20004 | actual=-20004                                                                      
+invalid stop lap | expected=-20008 | actual=-20008                                                                      
+negative points | expected=-20010 | actual=-20010                                                                       
+invalid standings count | expected=-20012 | actual=-20012                                                               
+unknown driver | expected=-20002 | actual=-20002                                                                        
+unknown constructor | expected=-20002 | actual=-20002                                                                   
+unknown result | expected=-20003 | actual=-20003                                                                        
+fixture removed after rollback | expected=0 | actual=0                                                                  
+PASS: Phase V normal, edge and invalid cases.                                                                           
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+
+Commit complete.
+
+
+  AUDIT_ID ACTION                                                                                                       
+---------- ------                                                                                                       
+         8 INSERT                                                                                                       
+
+
+1 row deleted.
+
+
+Commit complete.
+
+
+COMMITTED_FIXTURE_ROWS_LEFT                                                                                             
+---------------------------                                                                                             
+                          0                                                                                             
+

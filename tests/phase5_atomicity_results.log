@@ -1,0 +1,7 @@
+Expected ORA-20011 and ORA-20089 received.                                                                              
+Points before/after: 10 / 10                                                                                            
+Audit rows before/after: 0 / 0                                                                                          
+PASS: the failed audit write rolled back the points change.                                                             
+
+PL/SQL procedure successfully completed.
+
