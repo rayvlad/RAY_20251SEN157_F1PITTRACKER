@@ -1,82 +1,65 @@
-# RAY_20251SEN157_F1PITTRACKER
 # F1 Race Results and Pit-Stop Strategy Tracker
 
-**Student:** Shimwa Ray vladan 20251SEN157
-**Course:** INSY 8311, Database Development with PL/SQL
-**Instructor:** Eric Maniraguha
+**Student** Shimwa Ray Vladan · **ID** 20251SEN157 · **Group** B (Tuesday)
+**Course** INSY 8311 · Database Development with PL/SQL
+**Oracle PDB** `TUE_20251SEN157_RAY_F1PIT_DB`
 
-## Problem Statement
+## Problem and objectives
 
-Formula 1 generates large volumes of race data every season, including results, lap times and pit stops for every Grand Prix since 1950. This data is usually published across separate files and web pages, without a single structured database that consistently validates it. As a result:
+Race results and pit-stop data describe different parts of a Grand Prix. Tracking them across separate CSV files makes it harder to compare results, verify a stop against a race entry, and review later corrections.
 
-1. **Data errors go unnoticed.** Two drivers can be recorded in the same finishing position, or a pit stop can be logged with an impossible duration or on a lap beyond the race distance. Sasikumar et al. (2025) identified missing values in Formula 1 race data, including missing lap times and driver positions, highlighting the importance of validating and properly handling incomplete records before analysis.
+This project brings both datasets into Oracle. It aims to preserve historical results while validating new entries, support queries for standings and pit-stop performance, and demonstrate controlled points corrections with a separate record of database access decisions.
 
-2. **Team performance is hard to compare.** Pit-stop efficiency is a major factor in race outcomes, but there is no easy, consistent way to compare it across teams and seasons.
+## Data and database design
 
-3. **Standings are slow and error-prone to produce.** Without a structured database, championship points and race standings may need to be recalculated using manual methods or separate spreadsheets, increasing the risk of inconsistencies.
+The [Formula 1 World Championship dataset](https://www.kaggle.com/datasets/rohanrao/formula-1-world-championship-1950-2020) covers 1950–2024 and is listed as CC0 in the [dataset card](data/dataset_card.md). The original download contains 701,433 rows across 14 CSV files. This project uses seven CSVs with 40,544 rows, including 26,759 race results and 11,371 pit stops. Stops cover 2011–2024. Driver display codes are pseudonyms. Public source IDs can still be matched against the original data.
 
-Furthermore, the FIA 2027 Sporting Regulations, particularly Articles B6.3.6 and B2.5.5, establish requirements relating to tyre usage and race classification. These regulations will provide a reference for developing database validation rules to ensure that recorded race results and tyre strategies comply with the relevant sporting requirements.
+The Phase I model was built in diagrams.net. It follows race result submission, validation, and standings reporting. [Open the published business process diagram](https://viewer.diagrams.net/?tags=%7B%7D&lightbox=1&viewer-ui=classic&highlight=0000ff&edit=_blank&layers=1&nav=1&title=ii.drawio&dark=auto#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)
 
-## Objectives
-**Main objective**
-To design and implement a reliable Oracle database for Formula 1 race data, using PL/SQL to validate race records, handle missing or inconsistent data, enforce relevant FIA Sporting Regulations (B6.3.6 and B2.5.5), and generate race standings and pit-stop performance statistics.
+![Phase IV entity relationship diagram](docs/design/erd.png)
 
-**Specific objectives**
+- [Data dictionary and referential rules](docs/design/data_dictionary.md)
+- [Normalization rationale](docs/design/normalization.md)
+- [CSV-to-table field mapping](docs/design/field_mapping.md)
 
-Normalize the data. Convert the raw Kaggle F1 files (drivers, constructors, circuits, races, results, pit stops, status) into 3NF tables with primary and foreign keys, and document them in an ERD and data dictionary.
-Load and validate real data. Load the cleaned data into an Oracle pluggable database and check row counts and values against the source files.
-Build PL/SQL logic. Implement procedures (record_result, record_pit_stop), functions (driver_season_points, avg_pit_duration), cursors for race standings, and a package (f1_pkg) with exception handling.
-Enforce rules and audit changes. Use triggers to block duplicate finishing positions and invalid pit stops, and an audit trigger to log every correction to race results.
-Add an interactive layer. Connect a user interface (APEX or Streamlit) to the Oracle database so users can view standings and pit-stop statistics, and record results through the PL/SQL procedures.
+## Build and run
 
-## Data Source
-- Kaggle, Formula 1 World Championship (1950-2024) by Vopani.
--Link: https://www.kaggle.com/datasets/rohanrao/formula-1-world-championship-1950-2020
-- Licence: CC0: Public Domain (as stated on the Kaggle dataset page)
-- Limitation: pit-stop data only covers later seasons
+Use Oracle Database 21c XE with SQL*Plus and SQL*Loader. Start from the repository root unless noted. Use password prompts and keep credentials out of the repository.
 
-## Innovation
-Innovation: Interactive F1 Race Data Application (Oracle APEX)
-An Oracle APEX web application connected directly to the F1 Oracle database. Users can select a season and race to view standings and pit-stop statistics, and compare average pit-stop times between constructors. A race steward can record a new race result or pit stop through a form that calls the PL/SQL procedures record_result and record_pit_stop. All business rules stay in the database: if the data breaks a rule, such as a duplicate finishing position or an invalid pit-stop duration, the trigger or procedure rejects it and the app shows the error message. The app only displays and submits data; it does not enforce rules itself.
+| Phase | Run order |
+|---|---|
+| III · Oracle setup | Follow [database/setup/README.md](database/setup/README.md) for scripts `01_create_pdb.sql` through `05_verify.sql` and the required accounts. |
+| IV · Load and validate data | Run `database/ddl/01_create_tables.sql`, `02_constraints.sql`, the three `database/dml/` scripts in order, then `database/ddl/03_indexes.sql` and `04_views.sql`. Run the three `database/tests/` scripts in numeric order and `queries/test_queries.sql`. Full instructions are in the [Phase IV README](database/README.md). |
+| V · PL/SQL | Start SQL*Plus from `plsql/` and run `@install.sql`. From the project root, run `tests/01_phase5_tests.sql`, `tests/02_phase5_atomicity.sql`, and the three analytics scripts in numerical order. See the [design and run instructions](plsql/README.md). |
+| VI · Security, audit and tracing | From the project root, run `@plsql/triggers/install_phase6.sql` once as the owner. Follow the [Phase VI runbook](docs/phase6_runbook.md) for the employee account, calendar and audit tests, and the two trace runs. Load the applicable published holiday dates. Do not rerun the installer on an already configured database. |
+| VII · Live interface | Follow the [innovation setup](innovation/README.md). Grant employee read access to the pit summary view and launch Streamlit locally with Python 3.11. |
 
-## Planned Tables
-DRIVER, CONSTRUCTOR, CIRCUIT, RACE, RESULT_STATUS, RESULT, PIT_STOP, AUDIT_LOG
+## PL/SQL, controls and audit
 
-## Planned PL/SQL Features
-**Functions**
-- driver_season_points(driver_id, year) totals a driver’s points for a season.
-- constructor_season_points(constructor_id, year) totals a team’s points, giving the constructors’ championship.
-- driver_championship_rank(driver_id, year) returns a driver’s standings position for a season. It builds on driver_season_points.
-- avg_pit_duration(constructor_id, year) returns a team’s average pit-stop time, to compare pit-stop efficiency.
-- fastest_pit_stop(race_id) returns the quickest pit stop of a race.
-- pit_stop_count(driver_id, race_id) returns how many stops a driver made in a race.
-- dnf_rate(constructor_id, year) gives the percentage of a team’s race entries that did not finish, using the status table.
-- driver_exists(driver_id) and race_exists(race_id) return TRUE or FALSE, so procedures can raise clean exceptions.
+Four procedures and four functions cover result entry, pit-stop entry, points corrections, standings output, validation, lookup, and calculations. `F1_PKG` exposes the interface. The standings procedure uses an explicit cursor and bulk fetch. Analytics scripts demonstrate ranking, the previous stop comparison, and running points.
 
-**Procedures**
-- record_result uses driver_exists and race_exists, then validates the constructor and status and inserts the result.
-- record_pit_stop uses the same checks, validates lap number and duration, then inserts the stop.
+Phase VI triggers enforce the weekday and stored-holiday policy for employee writes. An autonomous transaction records allowed and denied policy decisions. The `F1_EMPLOYEE` account reads reporting views and calls `F1_PKG` with bound input. Base-table updates fail for that account. See the [Phase VI report](docs/phase6_report.pdf) and [TKPROF evidence](trace/).
 
-**Cursor**
+## Live innovation
 
-An explicit cursor loops through a race’s results in finishing order to build the standings.
+The proposal named Oracle APEX. The demo uses Streamlit so it can run locally against the existing Oracle XE listener without adding an APEX service. The browser shows the selected race’s standings and pit-stop metrics from Oracle. It submits test corrections through `F1_PKG`. The demo rolls back the points change, and the policy attempt remains in the audit log. [See the app and evidence](innovation/).
 
-**Triggers**
+## Data pipeline
 
-Duplicate position trigger: blocks two drivers sharing a finishing position in one race, ignoring unclassified (retired) drivers.
-Pit-stop validation trigger: rejects zero or negative durations and laps beyond the race distance.
-Audit trigger: logs every correction to RESULT in AUDIT_LOG, with old value, new value, user and timestamp.
+1. Download the source CSVs and select the seven files in scope.
+2. Profile missing values, formats and historical shared drives. Map fields to the normalized tables and pseudonymize driver display names.
+3. Create the Oracle PDB and tablespaces. Load the raw CSV columns into staging with SQL*Loader.
+4. Clean and convert staged values, load the final tables, and verify counts, constraints and orphan checks.
+5. Apply PL/SQL rules, compute analytics and audit employee write attempts.
+6. Query Oracle reporting views through Streamlit and demonstrate the controlled points-correction workflow.
 
-**Package**
+## Challenges and future work
 
-f1_pkg groups the functions, procedures and cursor logic.
+Historical shared drives can produce equal finishing positions, so a result ID identifies each row and the historical data is preserved. Empty values and mixed time formats required cleaning before conversion. Date-dependent rules were tested with an owner-only date override, and autonomous audit commits kept policy decisions visible after rollbacks.
 
-**Exceptions**
-
-Custom exceptions for unknown driver, unknown race, duplicate position and invalid pit-stop data.
+Future work includes recurring holiday verification and performance comparisons under equivalent cache conditions before tuning the season aggregation.
 
 ## References
-
 
 1. Fédération Internationale de l'Automobile. (2026). *2027 Formula 1 regulations: Section B (Sporting)* (Issue 01). FIA. https://www.fia.com/regulation/category/110
 
@@ -89,42 +72,3 @@ Custom exceptions for unknown driver, unknown race, duplicate position and inval
 5. Sasikumar, A., Leema, A. A., & Balakrishnan, P. (2025). Data-driven pit stop decision support for Formula 1 using deep learning models. *Frontiers in Artificial Intelligence, 8*, Article 1673148. https://doi.org/10.3389/frai.2025.1673148
 
 6. Thomas, D., Jiang, J., Kori, A., Russo, A., Winkler, S., Sale, S., McMillan, J., Belardinelli, F., & Rago, A. (2026). Race strategy reinforcement learning: Optimising pitstop strategy with emergent tactics in Formula One. *Machine Learning, 115*, Article 146. https://doi.org/10.1007/s10994-026-07081-3
-   
-## Phase I – Business Process Modeling
-
-### Selected Business Process
-
-F1 Race Result Submission, Validation and Championship Standings Generation.
-
-### Process Overview
-
-This process describes how official Formula 1 race results are confirmed, entered, validated, stored and used to generate driver and constructor championship standings.
-
-### Diagram and Documentation
-
-- **Diagram tool:** diagrams.net (draw.io)
-- **Business Process Diagram:** `docs/business_process/business_process_diagram.pdf`
-- **Business Process Explanation:** `docs/business_process/business_process_explanation.pdf`
-- - **Published Diagram:** [View F1 Business Process Diagram](https://viewer.diagrams.net/?tags=%7B%7D&lightbox=1&viewer-ui=classic&highlight=0000ff&edit=_blank&layers=1&nav=1&title=ii.drawio&dark=auto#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)
-
-### Key Actors
-
-- FIA / Race Officials
-- Data Administrator
-- Database System
-- Analysts / Fans
-
-## Phase II – Data Sourcing, Normalization and Logical Design
-
-| Deliverable | File |
-|---|---|
-| Raw data (7 files from the Kaggle download) | [data/raw/](data/raw/) |
-| Dataset card and quality report | [data/dataset_card.md](data/dataset_card.md) |
-| Normalization UNF → 1NF → 2NF → 3NF | [docs/design/normalization.md](docs/design/normalization.md) |
-| Field mapping (every raw field mapped or dropped) | [docs/design/field_mapping.md](docs/design/field_mapping.md) |
-| Logical ERD (crow's foot) | [docs/design/erd.png](docs/design/erd.png) |
-| Data dictionary | [docs/design/data_dictionary.md](docs/design/data_dictionary.md) |
-
-**Tables (3NF):** CIRCUIT, CONSTRUCTOR, DRIVER, RESULT_STATUS, RACE, RESULT, PIT_STOP, and AUDIT_LOG (filled by the audit trigger).
-
-**Key findings from the data:** pit-stop durations are stored in two text formats, so the clean `milliseconds` column is used instead. Shared drives in 1950–1961 give 82 results a repeated finishing position, so the duplicate-position trigger applies to new results only. Lap times were left out of scope (see the dataset card).
